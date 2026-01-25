@@ -3,13 +3,14 @@ package usuarios;
 public class GestorUsuarios {
 
 	public boolean registrar(String nombre, int edad) {
-	    if (nombre == null || nombre.length() < 3) {
-	        return false;
+	    boolean valido = nombre != null && edad >= 18;
+
+	    if (valido) {
+	        System.out.println("Usuario registrado correctamente");
+	    } else {
+	        System.out.println("Datos incorrectos");
 	    }
-	    if (edad < 18 || edad > 120) {
-	        return false;
-	    }
-	    return true;
+	    return valido;
 	}
 }
 
